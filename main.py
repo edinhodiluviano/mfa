@@ -26,7 +26,7 @@ def _load(filename: str = '.env') -> dict:
     return d
 
 
-def get_code(name: str):
+def get_code(name: str, clipboard: bool = True):
     """Print the OTP code to screen and put it into memory."""
 
     tokens = _load()
@@ -45,7 +45,9 @@ def get_code(name: str):
         time = 30 - time
         print(f'{code=} for {time} seconds')
 
-    pyperclip.copy(code)
+    if clipboard is True:
+        pyperclip.copy(code)
+
     return code
 
 

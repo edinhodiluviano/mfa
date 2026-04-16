@@ -80,3 +80,11 @@ def test_gen_scripts_create_3_files(tmp_path):
     main.gen_scripts(dest=tmp_dest)
     files = os.listdir(tmp_dest)
     assert set(files) == {'mfa_a', 'mfa_b', 'mfa_c_raw'}
+
+
+def test_get_code_with_clip_false_dont_copy_to_clipboard(tmp_path):
+    pyperclip.copy('dummy')
+    clipboard_before = pyperclip.paste()
+    main.get_code('a', clipboard=False)
+    clipboard_after = pyperclip.paste()
+    assert clipboard_after == clipboard_before == 'dummy'
